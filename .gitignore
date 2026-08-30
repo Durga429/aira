@@ -1,0 +1,27 @@
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Databases
+*.sqlite3
+*.db
+data/audit.db
+data/airflow.db
+
+# Mac
+.DS_Store
+
+# Logs
+logs/
+*.log

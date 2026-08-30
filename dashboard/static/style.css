@@ -1,0 +1,253 @@
+:root {
+    --bg-color: #0f172a;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    
+    --status-detect: #facc15;
+    --status-investigate: #a855f7;
+    --status-diagnose: #3b82f6;
+    --status-decision: #f97316;
+    --status-recovery: #ec4899;
+    --status-success: #22c55e;
+    --status-error: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.glass-bg {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.15), transparent 40%);
+    z-index: -1;
+    animation: slowSpin 30s linear infinite;
+}
+
+@keyframes slowSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo h1 {
+    font-weight: 800;
+    font-size: 1.5rem;
+    background: linear-gradient(to right, #4ade80, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+}
+
+select, button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-main);
+    font-family: inherit;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+select:focus, button:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+}
+
+.primary-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+        "status status"
+        "timeline details";
+    gap: 2rem;
+}
+
+.status-panel { grid-area: status; }
+.timeline-container { grid-area: timeline; }
+.ai-insight-panel { grid-area: details; }
+
+.glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 2rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.glass-panel h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-grid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.info-box span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.info-box strong {
+    font-size: 1.2rem;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    background: rgba(255,255,255,0.1);
+}
+
+.status-badge.DETECTED { color: var(--status-detect); box-shadow: 0 0 10px var(--status-detect); }
+.status-badge.INVESTIGATING { color: var(--status-investigate); box-shadow: 0 0 10px var(--status-investigate); }
+.status-badge.DIAGNOSED { color: var(--status-diagnose); box-shadow: 0 0 10px var(--status-diagnose); }
+.status-badge.DECISION { color: var(--status-decision); box-shadow: 0 0 10px var(--status-decision); }
+.status-badge.RECOVERY { color: var(--status-recovery); box-shadow: 0 0 10px var(--status-recovery); }
+.status-badge.VERIFICATION { color: var(--status-success); }
+.status-badge.SELF_HEALED { color: var(--status-success); box-shadow: 0 0 15px var(--status-success); }
+.status-badge.ESCALATED { color: var(--status-error); box-shadow: 0 0 10px var(--status-error); }
+
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--glass-border);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 0.4s forwards;
+}
+
+@keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.35rem;
+    top: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 2px solid var(--accent);
+}
+.timeline-item.DETECTED::before { border-color: var(--status-detect); }
+.timeline-item.INVESTIGATING::before { border-color: var(--status-investigate); }
+.timeline-item.DIAGNOSED::before { border-color: var(--status-diagnose); }
+.timeline-item.DECISION::before { border-color: var(--status-decision); }
+.timeline-item.RECOVERY::before { border-color: var(--status-recovery); }
+.timeline-item.VERIFICATION::before { border-color: var(--status-success); }
+.timeline-item.SELF_HEALED::before { border-color: var(--status-success); background: var(--status-success); }
+
+.timeline-time {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+.timeline-status {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.timeline-details {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background: rgba(0,0,0,0.2);
+    padding: 0.75rem;
+    border-radius: 8px;
+}
+
+.ai-details-content {
+    animation: fadeIn 0.5s;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.diagnosis-prop { margin-bottom: 1rem; }
+.diagnosis-prop span { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: uppercase; }
+.diagnosis-prop div { font-size: 1rem; }
+.confidence-bar { width: 100%; height: 6px; background: rgba(0,0,0,0.3); border-radius: 3px; margin-top: 0.5rem; overflow: hidden; }
+.confidence-fill { height: 100%; background: var(--status-success); transition: width 1s ease-out; }
+.evidence-list { list-style: none; padding: 0; }
+.evidence-list li { padding: 0.5rem; border-left: 2px solid var(--accent); margin-bottom: 0.5rem; background: rgba(0,0,0,0.2); font-size: 0.9rem; }

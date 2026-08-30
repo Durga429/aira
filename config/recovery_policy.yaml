@@ -1,0 +1,7 @@
+autonomous_actions:
+  - RETRY_TASK
+  - SWITCH_TO_HIGH_VOLUME_PROFILE
+  - QUARANTINE_BAD_DATA
+
+minimum_confidence: 0.80
+max_recovery_attempts: 2

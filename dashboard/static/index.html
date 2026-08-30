@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airflow Guardian</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1>Airflow Guardian</h1>
+            </div>
+            <div class="controls">
+                <select id="scenario-select">
+                    <option value="API_FAILURE">API Failure</option>
+                    <option value="VOLUME_SPIKE">Volume Spike</option>
+                </select>
+                <button id="trigger-btn" class="primary-btn">Trigger Agent</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="status-panel glass-panel">
+                <h2>Incident Status</h2>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <span>DAG</span>
+                        <strong>self_healing_demo</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Task</span>
+                        <strong>extract_data</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Status</span>
+                        <strong id="current-status" class="status-badge detecting">DETECTED</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-container glass-panel">
+                <h2>Recovery Timeline</h2>
+                <div class="timeline" id="timeline">
+                    <!-- Events injected via JS -->
+                </div>
+            </div>
+
+            <div class="ai-insight-panel glass-panel">
+                <h2>AI Diagnosis</h2>
+                <div id="ai-details" class="empty-state">
+                    Waiting for AI analysis...
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
